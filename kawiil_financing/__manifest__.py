@@ -17,18 +17,18 @@
 {
     # The app title in the Apps list. This is the text you search for when you
     # install the module.
-    "name": "TODO",
+    "name": "MG App",
     # One line saying what the module does, shown under the title.
-    "summary": "TODO",
+    "summary": "This is our training app - lets learn.",
     # Where the app is filed in the Apps list. Odoo splits this on "/", so
     # "Parent/Child" files it under a Child group inside Parent.
-    "category": "TODO",
+    "category": "Custom/Finance",
     # Your full name.
-    "maintainer": "TODO",
+    "maintainer": "Michael Gesmond",
     # Where to find this module's source. Leave as is.
     "website": "https://github.com/odoo-trainings/development-masterclass",
     # This module's own version number. Leave as is.
-    "version": "1.0.0",
+    "version": "1.0.2",
     # Checked byte-for-byte by the linter. Leave as is.
     "author": "ODOP Trainee",
     # The modules Odoo must install before this one. "base" is the framework
