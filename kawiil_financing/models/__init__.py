@@ -1,3 +1,4 @@
+from . import loan_application
 # TODO: import each model file so Odoo loads it.
 #
 # Odoo uses one relative import per file, with no .py extension:
