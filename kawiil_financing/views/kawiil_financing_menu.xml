@@ -19,16 +19,26 @@
          becomes an app in its own right. web_icon points at the icon you
          added in assignment 2.01, in the form "module,path/inside/module". -->
     <menuitem id="menu_kawiil_financing_root"
-              name="Financing"
-              web_icon="kawiil_financing,static/description/icon.png"
-              sequence="10"/>
+                name="Financing" 
+                web_icon="kawiil_financing,static/description/icon.png"
+                sequence="10"/>
+
+    <menuitem id="menu_kawiil_financing_motorcycle"
+                name="Motorcycle Financing"
+                parent="menu_kawiil_financing_root"
+                sequence="10"/>
+        
 
     <!--
         TODO: id menu_kawiil_financing_motorcycle, name "Motorcycle Financing",
         with parent="menu_kawiil_financing_root". Give it a sequence so you
         control where it sits among its siblings later on.
     -->
-
+    <menuitem id="menu_loan_application"
+                name="Loan Applications"
+                parent="menu_kawiil_financing_motorcycle"
+                action="action_loan_application"
+                sequence="10"/>
     <!--
         TODO: id menu_loan_application, name "Loan Applications", with
         parent set to the menu above and action="action_loan_application".

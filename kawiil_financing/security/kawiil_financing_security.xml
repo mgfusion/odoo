@@ -20,7 +20,7 @@
         here still applies, the two ideas do not change, only where you write
         them down.
     -->
-    <data noupdate="0">
+    <data noupdate="1">
 
         <!-- Worked example. Note the four perm flags: they say which
              operations the rule polices, and they all default to True. Read is
@@ -33,6 +33,17 @@
             <field name="model_id" ref="model_loan_application"/>
             <field name="groups" eval="[(4, ref('group_kawiil_financing_user'))]"/>
             <field name="domain_force">[('state', 'not in', ['approved'])]</field>
+            <field name="perm_read" eval="False"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="loan_application_rule_admin" model="ir.rule">
+            <field name="name">Loan Application: user cannot change approved loans</field>
+            <field name="model_id" ref="group_kawiil_financing_admin"/>
+            <field name="groups" eval="[(4, ref('group_kawiil_financing_user'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
             <field name="perm_read" eval="False"/>
             <field name="perm_write" eval="True"/>
             <field name="perm_create" eval="False"/>
