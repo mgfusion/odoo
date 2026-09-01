@@ -21,6 +21,7 @@
         "views/loan_application_views.xml",
         "views/loan_application_tag_views.xml",
         "views/loan_application_document_type_views.xml",
+        "views/res_partner_views.xml",
         # TODO (3.05): register "views/res_partner_views.xml" here. A data file that
         # is not listed is simply never read: no error, no view, and nothing to tell
         # you why your smart button did not appear.

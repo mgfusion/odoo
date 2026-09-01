@@ -1,6 +1,6 @@
 # TODO (3.01): the compute method you write below is decorated with
 # @api.depends, so `api` has to join this import.
-from odoo import api, fields, models
+from odoo import api, fields, models, Command
 
 from odoo.exceptions import UserError, ValidationError
 
@@ -17,6 +17,7 @@ from odoo.exceptions import UserError, ValidationError
 class LoanApplication(models.Model):
     _name = "loan.application"
     _description = "Loan Application"
+    _inherit = ["mail.thread", "mail.activity.mixin"]
 
     # TODO (3.06): mix the chatter into this model by adding _inherit alongside the
     # two lines above — keep _name, do not replace it:
@@ -310,9 +311,9 @@ class LoanApplication(models.Model):
         # Ask each line whether it counts, instead of reaching into the document type
         # from here — the document already knows:
         #
-        #     required_docs = loan.document_ids.filtered(
-        #         lambda doc: doc._is_required_for_submit()
-        #     )
+            required_docs = loan.document_ids.filtered(
+                lambda doc: doc._is_required_for_submit()
+            )
         #
         # Refuse with a UserError if there are none at all, and again if any of them
         # fails _is_valid_for_submit(). Wrap both messages in self.env._(), the same
@@ -356,12 +357,35 @@ class LoanApplication(models.Model):
     # there is no recordset for it to work on: add @api.model above it once `api` is
     # imported. The body is already written for you.
 
+    
     def _get_default_document_types(self):
         """The document types that belong on a new application's checklist."""
         # search([]) already leaves out the archived types: the model has an `active`
         # field, and Odoo filters on it unless you tell it otherwise.
         return self.env["loan.application.document.type"].search([])
 
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """
+        Overrides standard creation to automatically inject the 
+        required document checklist.
+        """
+        # 1. Fetch the default types using our extensible helper
+        doc_types = self._get_default_document_types()
+
+        # 2. Modify the incoming dictionaries before they hit the database
+        for vals in vals_list:
+            if doc_types:
+                # Prepare the creation commands
+                commands = [Command.create({'type_id': dt.id}) for dt in doc_types]
+                
+                # Append to existing document_ids if they exist, otherwise initialize
+                vals['document_ids'] = vals.get('document_ids', []) + commands
+
+        # 3. Pass the modified vals_list to the standard ORM creation method
+        return super().create(vals_list)
+        
     # TODO (3.04): then the override itself. It is not stubbed here on purpose: a
     # create() that forgets to return super()'s result breaks every record creation
     # in the module, demo data included, so it is better written whole than left
