@@ -37,7 +37,6 @@
         attribute driven by a domain, to make the rows carry meaning at a
         glance.
     -->
-    <!--
     <record id="loan_application_view_list" model="ir.ui.view">
         <field name="name">loan.application.view.list</field>
         <field name="model">loan.application</field>
@@ -47,11 +46,10 @@
                 <field name="partner_id"/>
                 <field name="loan_amount"/>
                 <field name="currency_id" column_invisible="True"/>
-                <field name="state"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'sent'" decoration-danger="state == 'rejected'"/>
             </list>
         </field>
     </record>
-    -->
 
     <!--
         Assignment 2.07. Worked example, and the answer to "why are my fields

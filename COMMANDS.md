@@ -19,7 +19,7 @@ git config --global user.email "michael@swimhere.com"
 
 # Commit and push
 git add .
-git commit -m "[ADD]: [2.06] initialize kawiil_financing manifest."
+git commit -m "[ADD]: [2.07] initialize kawiil_financing manifest."
 odoosh-push
 ```
 
