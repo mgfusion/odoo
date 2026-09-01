@@ -46,7 +46,7 @@ class LoanApplicationDocument(models.Model):
 
     def action_reject_document(self):
         # TODO (3.03): set state to "rejected".
-        pass
+        self.state = "rejected"
 
     # ---------------------------------------------------------
     # SUBMISSION RULES
